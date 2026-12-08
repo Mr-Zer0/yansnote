@@ -1,23 +1,43 @@
+'use client'
+
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 
 const menu = [
   { name: 'Overview', link: '/' },
-  { name: 'Notes', link: '#' },
-  { name: 'Works', link: '#' },
-  { name: 'Me', link: '#' }
+  { name: 'Notes', link: '/notes' },
+  { name: 'Works', link: '/works' },
+  { name: 'Me', link: '/me' }
 ]
 
 export default function TopBar() {
+  const pathName = usePathname()
+
+  const isActive = (link: string) => {
+    if (link === '/') return pathName === '/'
+    return pathName === link || pathName.startsWith(link)
+  }
+
   return (
-    <header className="container mx-auto">
-      <Link href="#"><h1>Yan&apos;s Note</h1></Link>
+    <header className="container mx-auto flex justify-between items-center h-25">
+      <Link href="#">
+        <h1 className="font-bold text-xl">Yan&apos;s Note</h1>
+      </Link>
 
       <nav>
-        <ul>
+        <ul className="flex gap-x-3">
           {
             menu.map((item, i) => (
-              <li key={i}>
-                <Link href={item.link}>{ item.name }</Link>
+              <li
+                key={i}
+                className={ isActive(item.link) ? 'font-bold border-2 rounded-full border-(--yn-bold)' : 'border-2 border-transparent' }
+              >
+                <Link
+                  href={item.link}
+                  className="py-1 px-5 inline-block"
+                >
+                  {item.name}
+                </Link>
               </li>
             ))
           }

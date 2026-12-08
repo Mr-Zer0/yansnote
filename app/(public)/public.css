@@ -1,14 +1,23 @@
 /*@import "../globals.css";*/
 @import "tailwindcss";
-@utility container {
-    max-width: 960px;
-}
 
-:root {
+@theme {
     --yn-base: #FCF3E6;
     --yn-bold: #33342F;
     --yn-teal: #52C1C5;
     --yn-yellow: #FFC348;
     --yn-orange: #F26E55;
     --yn-blue: #4780BA;
+}
+
+@utility container {
+    max-width: 960px;
+}
+
+@layer base {
+    html {
+        font-size: 16px;
+        color: var(--yn-bold);
+        background: var(--yn-base);
+    }
 }
