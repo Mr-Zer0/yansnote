@@ -13,13 +13,13 @@ const menu = [
 export default function TopBar() {
   const pathName = usePathname()
 
-  const isActive = (link: string) => {
+  const isActive = (link: string): boolean => {
     if (link === '/') return pathName === '/'
     return pathName === link || pathName.startsWith(link)
   }
 
   return (
-    <header className="container mx-auto flex justify-between items-center h-25">
+    <header className="container mx-auto flex justify-between items-center h-20">
       <Link href="#">
         <h1 className="font-bold text-xl">Yan&apos;s Note</h1>
       </Link>
@@ -30,7 +30,8 @@ export default function TopBar() {
             menu.map((item, i) => (
               <li
                 key={i}
-                className={ isActive(item.link) ? 'font-bold border-2 rounded-full border-(--yn-bold)' : 'border-2 border-transparent' }
+                data-active={ isActive(item.link) || undefined }
+                className="border-2 border-transparent rounded-full data-active:font-bold data-active:border-(--yn-bold)"
               >
                 <Link
                   href={item.link}
