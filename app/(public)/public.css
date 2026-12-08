@@ -1,4 +1,8 @@
-@import "../globals.css";
+/*@import "../globals.css";*/
+@import "tailwindcss";
+@utility container {
+    max-width: 960px;
+}
 
 :root {
     --yn-base: #FCF3E6;

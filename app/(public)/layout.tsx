@@ -1,5 +1,8 @@
 import { Metadata } from "next"
 import { Source_Code_Pro } from "next/font/google"
+import "./public.css"
+
+import TopBar from "./_components/topbar"
 
 const monoFont = Source_Code_Pro({
   subsets: ['latin'],
@@ -13,8 +16,11 @@ export const metadata: Metadata = {
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className={monoFont.className}>
-      { children }
-    </div>
+    <html lang="en">
+      <body className={monoFont.className}>
+        <TopBar />
+        {children}
+      </body>
+    </html>
   )
 }
