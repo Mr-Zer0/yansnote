@@ -1,12 +1,12 @@
 import { Metadata } from "next"
-import { Source_Code_Pro } from "next/font/google"
+import { Space_Mono } from "next/font/google"
 import "./public.css"
 
 import TopBar from "./_components/topbar"
 
-const monoFont = Source_Code_Pro({
-  subsets: ['latin'],
-  fallback: ['Courier New', 'Consolas'],
+const monoFont = Space_Mono({
+  weight: ['400', '700'],
+  fallback: ['Courier New', 'Consolas']
 })
 
 export const metadata: Metadata = {
