@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={monoFont.className}>
+      <body className={monoFont.className} suppressHydrationWarning>
         <TopBar />
         {children}
       </body>
