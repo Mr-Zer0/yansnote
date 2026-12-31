@@ -2,6 +2,9 @@ import PHP from "./skills/php"
 import Javascript from "./skills/javascript"
 import Rust from "./skills/rust"
 import Node from "./skills/node"
+import Docker from "./skills/docker"
+import Dynamics from "./skills/dynamics"
+import More from "./skills/more"
 
 const skills = [
   {
@@ -27,17 +30,17 @@ const skills = [
   {
     name: 'Docker',
     color: '--yn-blue',
-    icon: PHP
+    icon: Docker
   },
   {
     name: 'Dynamics365',
     color: '--yn-teal',
-    icon: PHP
+    icon: Dynamics
   },
   {
     name: 'More',
     color: '--yn-yellow',
-    icon: PHP
+    icon: More
   },
 ]
 
